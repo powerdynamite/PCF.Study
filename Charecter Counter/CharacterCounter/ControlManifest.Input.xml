@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="PcfRevamp" constructor="CharacterCounter" version="2.0.0"
+           display-name-key="Control_Name" description-key="Control_Desc"
+           control-type="virtual">
+
+    <type-group name="text">
+      <type>SingleLine.Text</type>
+      <type>SingleLine.TextArea</type>
+      <type>SingleLine.Email</type>
+      <type>SingleLine.URL</type>
+      <type>SingleLine.Phone</type>
+      <type>Multiple</type>
+    </type-group>
+
+    <property name="fieldValue" display-name-key="Value_Name" description-key="Value_Desc"
+              of-type-group="text" usage="bound" required="true" />
+
+    <property name="maxLength" display-name-key="Max_Name" description-key="Max_Desc"
+              of-type="Whole.None" usage="input" required="false" />
+
+    <property name="counterStyle" display-name-key="Style_Name" description-key="Style_Desc"
+              of-type="Enum" usage="input" required="false" default-value="used">
+      <value name="used" display-name-key="Style_Used">used</value>
+      <value name="remaining" display-name-key="Style_Remaining">remaining</value>
+    </property>
+
+    <property name="warningPercent" display-name-key="Warn_Name" description-key="Warn_Desc"
+              of-type="Whole.None" usage="input" required="false" />
+
+    <property name="lines" display-name-key="Lines_Name" description-key="Lines_Desc"
+              of-type="Whole.None" usage="input" required="false" />
+
+    <property name="appearance" display-name-key="Appearance_Name" description-key="Appearance_Desc"
+              of-type="Enum" usage="input" required="false" default-value="filledDarker">
+      <value name="filledDarker" display-name-key="Appearance_FilledDarker">filled-darker</value>
+      <value name="outline" display-name-key="Appearance_Outline">outline</value>
+      <value name="filledLighter" display-name-key="Appearance_FilledLighter">filled-lighter</value>
+    </property>
+
+    <resources>
+      <code path="index.ts" order="1" />
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.46.2" />
+      <resx path="strings/CharacterCounter.1033.resx" version="1.0.0" />
+    </resources>
+  </control>
+</manifest>
