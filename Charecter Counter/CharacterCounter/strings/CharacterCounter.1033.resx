@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+    <data name="Control_Name" xml:space="preserve"><value>Character Counter</value></data>
+  <data name="Control_Desc" xml:space="preserve"><value>A text box that shows how many characters are used, or left, as you type, and stops at the limit. Revamp of the Character Counter by Dineshkumar Sivakumar.</value></data>
+  <data name="Value_Name" xml:space="preserve"><value>Text field</value></data>
+  <data name="Value_Desc" xml:space="preserve"><value>The single line or multiple lines of text field to edit.</value></data>
+  <data name="Max_Name" xml:space="preserve"><value>Character limit</value></data>
+  <data name="Max_Desc" xml:space="preserve"><value>Maximum number of characters. Leave empty to use the column's maximum length.</value></data>
+  <data name="Style_Name" xml:space="preserve"><value>Counter shows</value></data>
+  <data name="Style_Desc" xml:space="preserve"><value>Show the characters used (42 / 100) or the characters left (58 characters left).</value></data>
+  <data name="Style_Used" xml:space="preserve"><value>Characters used</value></data>
+  <data name="Style_Remaining" xml:space="preserve"><value>Characters left</value></data>
+  <data name="Warn_Name" xml:space="preserve"><value>Warn at (%)</value></data>
+  <data name="Warn_Desc" xml:space="preserve"><value>The counter turns amber at this share of the limit, and red at the limit. Default 90. Set 100 to only warn at the limit.</value></data>
+  <data name="Lines_Name" xml:space="preserve"><value>Lines</value></data>
+  <data name="Lines_Desc" xml:space="preserve"><value>Height of the box in lines. 1 gives a single-line box. Default: 1 for single line of text fields, 4 for multiple lines of text.</value></data>
+  <data name="Appearance_Name" xml:space="preserve"><value>Appearance</value></data>
+  <data name="Appearance_Desc" xml:space="preserve"><value>Input style. Filled darker matches modern model-driven forms; Outline suits canvas apps.</value></data>
+  <data name="Appearance_FilledDarker" xml:space="preserve"><value>Filled darker (model-driven forms)</value></data>
+  <data name="Appearance_Outline" xml:space="preserve"><value>Outline</value></data>
+  <data name="Appearance_FilledLighter" xml:space="preserve"><value>Filled lighter</value></data>
+  <data name="Counter_Used" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="Counter_Remaining" xml:space="preserve"><value>{0} characters left</value></data>
+  <data name="Counter_RemainingOne" xml:space="preserve"><value>1 character left</value></data>
+  <data name="Counter_AtLimit" xml:space="preserve"><value>Character limit reached</value></data>
+  <data name="Counter_Over" xml:space="preserve"><value>{0} characters over the limit</value></data>
+</root>

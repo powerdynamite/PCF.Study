@@ -1,28 +1,36 @@
 {
-  "name": "pcf-project",
-  "version": "1.0.0",
-  "description": "Project containing your PowerApps Component Framework (PCF) control.",
+  "name": "pcf-revamp-character-counter",
+  "version": "2.0.0",
+  "description": "Text box with a live character counter for Power Apps on Fluent UI v9. Revamp of the Character Counter by Dineshkumar Sivakumar.",
+  "license": "MIT",
+  "private": true,
   "scripts": {
     "build": "pcf-scripts build",
     "clean": "pcf-scripts clean",
+    "lint": "pcf-scripts lint",
     "rebuild": "pcf-scripts rebuild",
-    "start": "pcf-scripts start",
+    "start": "pcf-scripts start watch",
+    "test": "node --experimental-strip-types --no-warnings --test \"tests/*.test.ts\"",
     "refreshTypes": "pcf-scripts refreshTypes"
   },
   "dependencies": {
-    "@fluentui/react": "^8.93.0"
+    "@fluentui/react-components": "9.46.2",
+    "react": "16.14.0",
+    "react-dom": "16.14.0"
   },
   "devDependencies": {
-    "@types/node": "^16.4",
-    "@types/powerapps-component-framework": "^1.3.0",
-    "@typescript-eslint/eslint-plugin": "^4.29.0",
-    "@typescript-eslint/parser": "^4.29.0",
-    "eslint": "^7.32.0",
-    "eslint-plugin-import": "^2.23.4",
-    "eslint-plugin-node": "^11.1.0",
-    "eslint-plugin-promise": "^5.1.0",
-    "pcf-scripts": "^1",
-    "pcf-start": "^1",
-    "typescript": "^4.3"
+    "@eslint/js": "^9.39.5",
+    "@microsoft/eslint-plugin-power-apps": "^0.5.1",
+    "@types/node": "^22.0.0",
+    "@types/powerapps-component-framework": "^1.3.18",
+    "@types/react": "^16.14.0",
+    "@types/react-dom": "^16.9.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react": "^7.37.5",
+    "globals": "^17.15.0",
+    "pcf-scripts": "^1.51.1",
+    "pcf-start": "^1.51.1",
+    "typescript": "^5.4.0",
+    "typescript-eslint": "^8.74.0"
   }
 }
