@@ -6,7 +6,7 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
 
   <data name="Control_Name" xml:space="preserve"><value>Day Counter</value></data>
-  <data name="Control_Desc" xml:space="preserve"><value>Shows "12 days left", "Due today" or "3 days overdue" for a date, in theme colours. Revamp of the Day Counter Control by astav2.</value></data>
+  <data name="Control_Desc" xml:space="preserve"><value>Shows "12 days left", "Due today" or "3 days overdue" for a date, in theme colours. Revamp of the Day Counter Control by Dineshkumar Sivakumar (astav2).</value></data>
 
   <data name="EndDate_Name" xml:space="preserve"><value>Due date</value></data>
   <data name="EndDate_Desc" xml:space="preserve"><value>The date or date and time column to count down to.</value></data>

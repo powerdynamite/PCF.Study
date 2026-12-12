@@ -28,7 +28,8 @@ export class DayCounterControl implements ComponentFramework.ReactControl<IInput
         let endMs: number | undefined;
         if (raw) {
             if (plain) {
-                wall = { y: raw.getFullYear(), m: raw.getMonth(), d: raw.getDate(), h: raw.getHours(), min: raw.getMinutes() };
+                // PCF passes these with the stored clock in the UTC parts.
+                wall = { y: raw.getUTCFullYear(), m: raw.getUTCMonth(), d: raw.getUTCDate(), h: raw.getUTCHours(), min: raw.getUTCMinutes() };
                 const asUtc = Date.UTC(wall.y, wall.m, wall.d, wall.h, wall.min);
                 endMs = asUtc - offsetAt(new Date(asUtc)) * 60000;
             } else {
