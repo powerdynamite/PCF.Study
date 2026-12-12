@@ -1,93 +1,76 @@
-import {IInputs, IOutputs} from "./generated/ManifestTypes";
-import * as React from 'react'
-import * as ReactDOM from 'react-dom'
-import renderDate,{Iprops} from "./Extensions/DayCounterComponent"; 
-import { ColorFormat } from "react-countdown-circle-timer";
+import * as React from "react";
+import { webLightTheme } from "@fluentui/react-components";
+import { IInputs, IOutputs } from "./generated/ManifestTypes";
+import { CounterView } from "./CounterView";
+import { count, Day, isHex } from "./counter";
 
-export class DayCounterControl implements ComponentFramework.StandardControl<IInputs, IOutputs> {
+type Ctx = ComponentFramework.Context<IInputs>;
 
-    private value: string
-    private container: HTMLDivElement
-   private Notify:()=>void
+// The original's Yes/No settings store Yes as "0".
+const yes = (raw: string | null | undefined) => raw === "0";
 
-    constructor()
-    {
-
+export class DayCounterControl implements ComponentFramework.ReactControl<IInputs, IOutputs> {
+    public init(): void {
+        // Nothing to set up: the control only reads its column.
     }
 
-    /**
-     * Used to initialize the control instance. Controls can kick off remote server calls and other initialization actions here.
-     * Data-set values are not initialized here, use updateView.
-     * @param context The entire property bag available to control via Context Object; It contains values as set up by the customizer mapped to property names defined in the manifest, as well as utility functions.
-     * @param notifyOutputChanged A callback method to alert the framework that the control has new outputs ready to be retrieved asynchronously.
-     * @param state A piece of data that persists in one session for a single user. Can be set at any point in a controls life cycle by calling 'setControlState' in the Mode interface.
-     * @param container If a control is marked control-type='standard', it will receive an empty div element within which it can render its content.
-     */
-    public init(context: ComponentFramework.Context<IInputs>, notifyOutputChanged: () => void, state: ComponentFramework.Dictionary, container:HTMLDivElement): void
-    {      
-        this.Notify=notifyOutputChanged
-        // const props:Iprops={
-        //     context:context,
-        //     endDateTime:context.parameters.EndDate.raw!.getTime(),       
-        //     showHours:context.parameters.showHours.raw=="1",
-        //     showMinutes:context.parameters.showMinutes.raw=="1",
-        //     showSeconds:context.parameters.showSeconds.raw=="1",
-        //     initialColour:context.parameters.InitialColor.raw||"#006DFF",
-        //     warningColour:context.parameters.WarningColor.raw||"#EC0051" ,
-        //     AlertDays:context.parameters.AlertmeDays.raw||10,
-        //     NotifyOutputChanged:()=>{this.Notify()}      
-        //   }
-        this.container = container
-        // Add control initialization code
-        //this.Render(props);
+    public updateView(context: Ctx): React.ReactElement {
+        const p = context.parameters;
+        const field = p.EndDate;
+        const raw = field.raw;
+        const behavior = field.attributes?.Behavior;
+        const plain = behavior === 2 || behavior === 3; // Date Only / Time Zone Independent: show the stored clock as it is
+        const dateOnly = field.type === "DateAndTime.DateOnly" || behavior === 2;
+        const offsetAt = (d: Date) => context.userSettings.getTimeZoneOffsetMinutes(d);
+
+        // The end as the user's wall clock, and as an instant to count down to.
+        let wall: (Day & { h: number; min: number }) | undefined;
+        let endMs: number | undefined;
+        if (raw) {
+            if (plain) {
+                wall = { y: raw.getFullYear(), m: raw.getMonth(), d: raw.getDate(), h: raw.getHours(), min: raw.getMinutes() };
+                const asUtc = Date.UTC(wall.y, wall.m, wall.d, wall.h, wall.min);
+                endMs = asUtc - offsetAt(new Date(asUtc)) * 60000;
+            } else {
+                const t = new Date(raw.getTime() + offsetAt(raw) * 60000);
+                wall = { y: t.getUTCFullYear(), m: t.getUTCMonth(), d: t.getUTCDate(), h: t.getUTCHours(), min: t.getUTCMinutes() };
+                endMs = raw.getTime();
+            }
+        }
+
+        const show = { hours: !dateOnly && yes(p.showHours.raw), minutes: !dateOnly && yes(p.showMinutes.raw), seconds: !dateOnly && yes(p.showSeconds.raw) };
+        const alertDays = p.AlertmeDays.raw ?? 10;
+        const s = (k: string) => context.resources.getString(k);
+
+        let dueText: string | undefined;
+        if (wall && p.showDueDate?.raw !== "no") {
+            const f = new Intl.DateTimeFormat(undefined, { dateStyle: "medium", ...(dateOnly ? {} : { timeStyle: "short" }), timeZone: "UTC" });
+            dueText = s("Due_On").replace("{0}", f.format(Date.UTC(wall.y, wall.m, wall.d, wall.h, wall.min)));
+        }
+
+        return React.createElement(CounterView, {
+            compute: (nowMs: number) => {
+                const t = new Date(nowMs + offsetAt(new Date(nowMs)) * 60000);
+                const today: Day = { y: t.getUTCFullYear(), m: t.getUTCMonth(), d: t.getUTCDate() };
+                return count({ endDay: wall, today, endMs: dateOnly ? undefined : endMs, nowMs, show, alertDays });
+            },
+            // runAnimation was optional in the original; empty means Yes there too.
+            live: p.runAnimation?.raw !== "1",
+            seconds: show.seconds,
+            dueText,
+            okColour: isHex(p.InitialColor.raw) ? p.InitialColor.raw.trim() : undefined,
+            soonColour: isHex(p.WarningColor.raw) ? p.WarningColor.raw.trim() : undefined,
+            masked: field.security?.readable === false,
+            theme: context.fluentDesignLanguage?.tokenTheme ?? webLightTheme,
+            getString: s,
+        });
     }
 
-
-    /**
-     * Called when any value in the property bag has changed. This includes field values, data-sets, global values such as container height and width, offline status, control metadata values such as label, visible, etc.
-     * @param context The entire property bag available to control via Context Object; It contains values as set up by the customizer mapped to names defined in the manifest, as well as utility functions
-     */
-    public updateView(context: ComponentFramework.Context<IInputs>): void
-    { 
-        
-        const props:Iprops={
-            context:context,
-            endDateTime:context.parameters.EndDate.raw?.getTime()||0,       
-            showHours:context.parameters.showHours.raw==="0",
-            showMinutes:context.parameters.showMinutes.raw==="0",
-            showSeconds:context.parameters.showSeconds.raw==="0",
-            initialColour:context.parameters.InitialColor.raw||"#006DFF",
-            warningColour:context.parameters.WarningColor.raw||"#EC0051" ,
-            AlertDays:context.parameters.AlertmeDays.raw||10,
-            NotifyOutputChanged:()=>{this.Notify()} ,
-            NeedAnimation:context.parameters.runAnimation.raw==="0"      
-          }
-          this.Render(props);
-          this.Notify();
-        // Add code to update control view
-       
-    }
-
-    private Render(props:Iprops):void
-    {
-        ReactDOM.render(React.createElement(renderDate,props),this.container);
-    }
-
-    /**
-     * It is called by the framework prior to a control receiving new data.
-     * @returns an object based on nomenclature defined in manifest, expecting object[s] for property marked as “bound” or “output”
-     */
-    public getOutputs(): IOutputs
-    {
+    public getOutputs(): IOutputs {
         return {};
     }
 
-    /**
-     * Called when the control is to be removed from the DOM tree. Controls should use this call for cleanup.
-     * i.e. cancelling any pending remote calls, removing listeners, etc.
-     */
-    public destroy(): void
-    {
-        // Add code to cleanup control if necessary
+    public destroy(): void {
+        // Nothing to clean up: the platform unmounts the React tree and the view stops its timer.
     }
 }

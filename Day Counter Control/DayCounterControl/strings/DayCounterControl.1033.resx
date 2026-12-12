@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Control_Name" xml:space="preserve"><value>Day Counter</value></data>
+  <data name="Control_Desc" xml:space="preserve"><value>Shows "12 days left", "Due today" or "3 days overdue" for a date, in theme colours. Revamp of the Day Counter Control by astav2.</value></data>
+
+  <data name="EndDate_Name" xml:space="preserve"><value>Due date</value></data>
+  <data name="EndDate_Desc" xml:space="preserve"><value>The date or date and time column to count down to.</value></data>
+  <data name="Hours_Name" xml:space="preserve"><value>Show hours</value></data>
+  <data name="Minutes_Name" xml:space="preserve"><value>Show minutes</value></data>
+  <data name="Seconds_Name" xml:space="preserve"><value>Show seconds</value></data>
+  <data name="Parts_Desc" xml:space="preserve"><value>Only for Date and Time columns. With all three No, whole calendar days are counted.</value></data>
+  <data name="Initial_Name" xml:space="preserve"><value>Colour when there is time (optional)</value></data>
+  <data name="Initial_Desc" xml:space="preserve"><value>A hex colour such as #006DFF. Leave empty to use the theme's colour.</value></data>
+  <data name="Warning_Name" xml:space="preserve"><value>Colour when due soon or overdue (optional)</value></data>
+  <data name="Warning_Desc" xml:space="preserve"><value>A hex colour such as #EC0051. Leave empty to use orange when due soon and red when overdue.</value></data>
+  <data name="Alert_Name" xml:space="preserve"><value>Due soon when fewer than (days)</value></data>
+  <data name="Alert_Desc" xml:space="preserve"><value>When fewer than this many days are left, the counter turns to the "due soon" colour.</value></data>
+  <data name="Live_Name" xml:space="preserve"><value>Update while the form is open</value></data>
+  <data name="Live_Desc" xml:space="preserve"><value>Yes: the count updates every second (or every minute without seconds, or when the user prefers reduced motion).</value></data>
+  <data name="DueDate_Name" xml:space="preserve"><value>Show the due date</value></data>
+  <data name="DueDate_Desc" xml:space="preserve"><value>Show the date itself under the count.</value></data>
+  <data name="Yes" xml:space="preserve"><value>Yes</value></data>
+  <data name="No" xml:space="preserve"><value>No</value></data>
+
+  <data name="Left" xml:space="preserve"><value>{0} left</value></data>
+  <data name="Overdue" xml:space="preserve"><value>{0} overdue</value></data>
+  <data name="Left_Word" xml:space="preserve"><value>left</value></data>
+  <data name="Overdue_Word" xml:space="preserve"><value>overdue</value></data>
+  <data name="Due_Today" xml:space="preserve"><value>Due today</value></data>
+  <data name="Empty" xml:space="preserve"><value>No date set</value></data>
+  <data name="Due_On" xml:space="preserve"><value>Due {0}</value></data>
+  <data name="Unit_day" xml:space="preserve"><value>day</value></data>
+  <data name="Unit_days" xml:space="preserve"><value>days</value></data>
+  <data name="Unit_hour" xml:space="preserve"><value>hour</value></data>
+  <data name="Unit_hours" xml:space="preserve"><value>hours</value></data>
+  <data name="Unit_minute" xml:space="preserve"><value>minute</value></data>
+  <data name="Unit_minutes" xml:space="preserve"><value>minutes</value></data>
+  <data name="Unit_second" xml:space="preserve"><value>second</value></data>
+  <data name="Unit_seconds" xml:space="preserve"><value>seconds</value></data>
+</root>

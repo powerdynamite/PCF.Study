@@ -1,33 +1,47 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <manifest>
-  <control namespace="dksk" constructor="DayCounterControl" version="0.0.21" display-name-key="DayCounterControl" description-key="DayCounterControl description" control-type="standard">
-    <property name="EndDate" display-name-key="EndDate" description-key="EndDate" usage="bound" required="true" of-type-group="DateGroup" />
-    <property name="showHours" display-name-key="showHours" description-key="showHours" usage="input" required="true" of-type="Enum">
-      <value name="Yes" display-name-key="Yes">0</value>
-      <value name="No" display-name-key="No">1</value>
-    </property>
-    <property name="showMinutes" display-name-key="showMinutes" description-key="showMinutes" usage="input" required="true" of-type="Enum">
-      <value name="Yes" display-name-key="Yes">0</value>
-      <value name="No" display-name-key="No">1</value>
-    </property>
-    <property name="showSeconds" display-name-key="showSeconds" description-key="showSeconds" usage="input" required="true" of-type="Enum">
-      <value name="Yes" display-name-key="Yes">0</value>
-      <value name="No" display-name-key="No">1</value>
-    </property>
-    <property name="InitialColor" display-name-key="InitialColor" description-key="indicates a postive colour range for the widget. use hex colour code. e.g&quot;#006DFF&quot;" usage="input" required="false" of-type="SingleLine.Text" />
-    <property name="WarningColor" display-name-key="WarningColor" description-key="acts as alerting color. changes with days nearing end date. use hex colour formet. eg&quot;#006DFF&quot;" usage="input" required="false" of-type="SingleLine.Text" />
-    <property name="AlertmeDays" display-name-key="AlertmeDays" description-key="give a threshold number below which the colour of widget changes from initial colour to warning colour " usage="input" required="true" of-type="Whole.None" />
+  <!-- Same namespace, constructor and property names as 0.0.21, so forms using it upgrade in place. -->
+  <control namespace="dksk" constructor="DayCounterControl" version="1.0.0"
+           display-name-key="Control_Name" description-key="Control_Desc"
+           control-type="virtual">
+
     <type-group name="DateGroup">
       <type>DateAndTime.DateAndTime</type>
       <type>DateAndTime.DateOnly</type>
     </type-group>
-    <resources>
-      <code path="index.ts" order="1" />
-      <css path="./style.css" order="2" />
-    </resources>
-    <property name="runAnimation" display-name-key="runAnimation" description-key="runAnimation" usage="input" required="false" of-type="Enum">
+
+    <property name="EndDate" display-name-key="EndDate_Name" description-key="EndDate_Desc" usage="bound" required="true" of-type-group="DateGroup" />
+
+    <!-- Yes is "0" and No is "1", as in the original. -->
+    <property name="showHours" display-name-key="Hours_Name" description-key="Parts_Desc" usage="input" required="true" of-type="Enum">
       <value name="Yes" display-name-key="Yes">0</value>
+      <value name="No" display-name-key="No" default="true">1</value>
+    </property>
+    <property name="showMinutes" display-name-key="Minutes_Name" description-key="Parts_Desc" usage="input" required="true" of-type="Enum">
+      <value name="Yes" display-name-key="Yes">0</value>
+      <value name="No" display-name-key="No" default="true">1</value>
+    </property>
+    <property name="showSeconds" display-name-key="Seconds_Name" description-key="Parts_Desc" usage="input" required="true" of-type="Enum">
+      <value name="Yes" display-name-key="Yes">0</value>
+      <value name="No" display-name-key="No" default="true">1</value>
+    </property>
+    <property name="InitialColor" display-name-key="Initial_Name" description-key="Initial_Desc" usage="input" required="false" of-type="SingleLine.Text" />
+    <property name="WarningColor" display-name-key="Warning_Name" description-key="Warning_Desc" usage="input" required="false" of-type="SingleLine.Text" />
+    <property name="AlertmeDays" display-name-key="Alert_Name" description-key="Alert_Desc" usage="input" required="true" of-type="Whole.None" default-value="7" />
+    <property name="runAnimation" display-name-key="Live_Name" description-key="Live_Desc" usage="input" required="false" of-type="Enum">
+      <value name="Yes" display-name-key="Yes" default="true">0</value>
       <value name="No" display-name-key="No">1</value>
     </property>
+    <property name="showDueDate" display-name-key="DueDate_Name" description-key="DueDate_Desc" usage="input" required="false" of-type="Enum">
+      <value name="yes" display-name-key="Yes" default="true">yes</value>
+      <value name="no" display-name-key="No">no</value>
+    </property>
+
+    <resources>
+      <code path="index.ts" order="1" />
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.46.2" />
+      <resx path="strings/DayCounterControl.1033.resx" version="1.0.0" />
+    </resources>
   </control>
 </manifest>
